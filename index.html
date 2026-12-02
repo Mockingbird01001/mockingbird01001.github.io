@@ -87,7 +87,7 @@
 
   /* projects */
   .projects{list-style:none}
-  .project{position:relative;display:grid;grid-template-columns:200px 1fr 220px;gap:28px;padding:34px 0;border-top:1px solid var(--rule)}
+  .project{position:relative;display:grid;grid-template-columns:200px minmax(0,1fr) 220px;gap:28px;padding:34px 0;border-top:1px solid var(--rule)}
   .project::before{content:"";position:absolute;left:-28px;top:-1px;bottom:0;width:3px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .35s ease}
   .project:hover::before{transform:scaleY(1)}
   .project h3{transition:transform .3s ease,color .2s}
@@ -139,6 +139,14 @@
   .skills li{padding:7px 0;border-bottom:1px dashed var(--rule);font-size:16px;transition:padding .25s,color .2s}
   .skills li:hover{padding-left:10px;color:var(--accent)}
 
+  .libs-title{font:400 28px/1.2 var(--serif);margin:72px 0 8px}
+  .libs-intro{color:var(--muted);max-width:60ch;margin-bottom:28px;font-size:16px}
+  .lib{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;padding:18px 0;border-top:1px solid var(--rule)}
+  .lib:last-child{border-bottom:1px solid var(--rule)}
+  .lib h5{font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);padding-top:6px}
+  .lib .stack{padding-top:0}
+  .lib .stack li{transition:border-color .2s,color .2s,transform .2s}
+  .lib .stack li:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
   /* contact */
   .contact{padding:110px 0 70px}
   .contact h2{font-size:clamp(38px,6vw,72px);font-weight:300;max-width:16ch}
@@ -155,10 +163,10 @@
   /* reveal */
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
   .reveal.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.avail i,.mon-head .onair i{animation:none}h1 em{transition:none;background-size:100% 3px}.project:hover h3{transform:none}}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.avail i,.mon-head .onair i{animation:none}h1 em{transition:none;background-size:100% 3px}.lib .stack li:hover{transform:none}.project:hover h3{transform:none}}
 
   @media (max-width:820px){
-    .sec-head,.project,.job{grid-template-columns:1fr;gap:10px}
+    .sec-head,.project,.job,.lib{grid-template-columns:1fr;gap:10px}
     .hero{padding:60px 0 60px;grid-template-columns:1fr}
     .hero .monitor{grid-column:1;grid-row:auto}
     .project::before{left:-14px}
@@ -223,58 +231,65 @@
         <li class="project reveal">
           <div class="domain">Collaboration · IA</div>
           <div><h3><a href="https://nonote.fr">NoNote</a></h3>
-            <p>Plateforme collaborative tout-en-un : canvas infini, drive chiffré, messagerie, mail IMAP/OAuth, appels vidéo hybrides (P2P mesh et SFU LiveKit) et assistant IA intégré.</p>
+            <p>Un seul espace pour travailler en équipe, au lieu de cinq outils : tableau blanc infini, stockage de fichiers chiffré, messagerie, e-mail et visioconférence, avec un assistant IA qui aide à chaque étape. Le produit est en ligne et utilisable dès aujourd'hui.</p>
             <a class="live" href="https://nonote.fr">nonote.fr ↗</a></div>
-          <ul class="stack"><li>React</li><li>Express</li><li>LiveKit</li><li>WebRTC</li><li>Docker</li></ul>
+          <ul class="stack" aria-label="Compétences mobilisées"><li>React</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Redis</li><li>WebSockets</li><li>Stockage S3</li><li>Docker</li><li>Sécurité JWT</li></ul>
         </li>
         <li class="project reveal">
           <div class="domain">IA · RAG</div>
           <div><h3>RAG-LLM</h3>
-            <p>Plateforme de questions/réponses sur documents PDF dont chaque affirmation est rattachée à une citation (document + page) vérifiée côté serveur. Espaces cloisonnés par utilisateur, mode 100 % local, secrets dans Vault, 2FA TOTP.</p></div>
-          <ul class="stack"><li>TypeScript</li><li>Qdrant</li><li>Ollama</li><li>Postgres</li><li>Vault</li><li>MinIO</li></ul>
+            <p>Un assistant qui répond aux questions sur vos documents PDF sans inventer : chaque phrase de la réponse renvoie à la page exacte d'où elle vient, et la source est vérifiée avant d'être affichée. Il peut tourner entièrement en local, sans qu'aucun document ne quitte l'entreprise.</p></div>
+          <ul class="stack" aria-label="Compétences mobilisées"><li>LLM</li><li>RAG</li><li>Qdrant</li><li>FastAPI</li><li>TypeScript</li><li>Next.js</li><li>OCR</li><li>Clean Architecture</li><li>Docker</li><li>Vault</li></ul>
         </li>
         <li class="project reveal">
           <div class="domain">Observabilité · IA</div>
           <div><h3>Logwell</h3>
-            <p>Supervision proactive des journaux applicatifs. Détection automatique des applications, corrélation d'incidents, analyse des événements par LLM (anomalie, faille, solution), parcours utilisateurs, alertes mail, chat RAG et chiffrement des logs au repos (AES-256-GCM).</p></div>
-          <ul class="stack"><li>Python</li><li>Claude</li><li>Vectorisation</li><li>RBAC</li><li>Docker</li></ul>
+            <p>Repérer un incident avant que les utilisateurs ne s'en plaignent. Logwell lit en continu les journaux de toutes les applications, relie les erreurs entre elles, explique en clair ce qui se passe et propose une solution, puis prévient l'équipe par e-mail. Les journaux restent chiffrés.</p></div>
+          <ul class="stack" aria-label="Compétences mobilisées"><li>Python</li><li>FastAPI</li><li>LLM</li><li>Kafka</li><li>PostgreSQL</li><li>pgvector</li><li>React</li><li>Pytest</li><li>Chiffrement</li></ul>
         </li>
         <li class="project reveal">
           <div class="domain">Sécurité · ML</div>
           <div><h3>ML-WAF</h3>
-            <p>Pare-feu applicatif hybride placé en reverse-proxy : des règles anti-évasion et un modèle de machine learning exporté en ONNX inspectent l'URL, les en-têtes et le corps des requêtes.</p></div>
-          <ul class="stack"><li>Python</li><li>ONNX</li><li>Reverse-proxy</li><li>Sécurité web</li></ul>
+            <p>Un pare-feu qui se place devant une application web et bloque les attaques avant qu'elles n'arrivent. Il combine des règles qui déjouent les techniques de contournement et un modèle de machine learning qui repère les requêtes suspectes que les règles laisseraient passer.</p></div>
+          <ul class="stack" aria-label="Compétences mobilisées"><li>PyTorch</li><li>scikit-learn</li><li>ONNX</li><li>pandas</li><li>FastAPI</li><li>Cybersécurité</li><li>Pytest</li></ul>
         </li>
         <li class="project reveal">
           <div class="domain">Data · ETL</div>
           <div><h3><a href="https://pipecraft.cloud">PipeCraft</a></h3>
-            <p>Préparation de données du lake au warehouse et préparation au ML/DL : profilage, génération de configuration, transformations, quarantaine, rapports d'exécution traçables et approbation des flux. Application web multi-tenant, CLI et serveur MCP.</p>
+            <p>Rendre des données brutes propres et prêtes pour l'analyse ou le machine learning, sans écrire de script. PipeCraft analyse la source, propose les transformations, isole les lignes douteuses et trace chaque exécution. Un flux doit être approuvé avant de tourner. Le produit est en ligne.</p>
             <a class="live" href="https://pipecraft.cloud">pipecraft.cloud ↗</a></div>
-          <ul class="stack"><li>React</li><li>Express</li><li>Flask</li><li>Redis</li><li>MinIO</li><li>MCP</li></ul>
+          <ul class="stack" aria-label="Compétences mobilisées"><li>Python</li><li>PySpark</li><li>pandas</li><li>ETL</li><li>scikit-learn</li><li>Snowflake</li><li>React</li><li>TypeScript</li><li>Docker</li><li>Playwright</li></ul>
         </li>
         <li class="project reveal">
           <div class="domain">Vision · Santé</div>
           <div><h3>Fall2Now</h3>
-            <p>Détection de chutes en temps réel pour les personnes âgées, par estimation de pose humaine sur flux vidéo.</p></div>
-          <ul class="stack"><li>Python</li><li>YOLOv8-Pose</li><li>OpenCV</li></ul>
+            <p>Détecter la chute d'une personne âgée au moment où elle arrive, pour que l'aide arrive vite. Une caméra suit la posture du corps en temps réel et reconnaît le mouvement d'une chute.</p></div>
+          <ul class="stack" aria-label="Compétences mobilisées"><li>PyTorch</li><li>YOLOv8</li><li>OpenCV</li><li>Computer Vision</li><li>Pytest</li><li>Docker</li></ul>
         </li>
         <li class="project reveal">
           <div class="domain">Vision · Mobilité</div>
           <div><h3>RGuardian</h3>
-            <p>Aide à la conduite à partir de la seule caméra : vitesse, distances, alignement sur la voie, panneaux et météo calculés en temps réel, avec une interface conducteur plein écran et un guidage GPS.</p></div>
-          <ul class="stack"><li>Python</li><li>PySide6</li><li>OpenCV</li><li>ONNX</li></ul>
+            <p>Un copilote qui n'a besoin que d'une caméra : il estime la vitesse et les distances, surveille la position sur la voie, lit les panneaux et reconnaît la météo, en temps réel. Le conducteur voit tout sur un seul écran, avec le guidage GPS.</p></div>
+          <ul class="stack" aria-label="Compétences mobilisées"><li>Computer Vision</li><li>OpenCV</li><li>ONNX Runtime</li><li>NumPy</li><li>Qt · PySide6</li></ul>
         </li>
         <li class="project reveal">
           <div class="domain">Simulation · Agents</div>
           <div><h3>Trois Royaumes</h3>
-            <p>Une société simulée en 3D : trois pays peuplés d'habitants autonomes, chacun doté d'un réseau neuronal personnel et d'un LLM, avec économie, justice, foi, relations, guerre et transmission du « cerveau » aux enfants.</p></div>
-          <ul class="stack"><li>Python</li><li>Réseaux neuronaux</li><li>LLM</li><li>3D</li></ul>
+            <p>Une société virtuelle en 3D où chaque habitant est une IA qui décide seule de sa vie : travailler, aimer, voler, défendre son pays. Personne n'écrit l'histoire : l'économie, la justice et les guerres émergent de leurs choix, et les enfants héritent du cerveau de leurs parents.</p></div>
+          <ul class="stack" aria-label="Compétences mobilisées"><li>Réseaux neuronaux</li><li>Systèmes multi-agents</li><li>LLM</li><li>NumPy</li><li>FastAPI</li></ul>
         </li>
         <li class="project reveal">
           <div class="domain">Finance · Bot</div>
           <div><h3>TreadIA</h3>
-            <p>Robot de trading de cryptomonnaies sur Kraken en mode simulé (paper trading), conçu comme une plateforme de stratégies.</p></div>
-          <ul class="stack"><li>Python</li><li>API Kraken</li><li>Backtesting</li></ul>
+            <p>Un robot qui achète et vend des cryptomonnaies selon des stratégies automatiques, testé en conditions réelles de marché sur Kraken mais avec de l'argent fictif, pour mesurer les stratégies sans risque.</p></div>
+          <ul class="stack" aria-label="Compétences mobilisées"><li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>PostgreSQL</li><li>Vue 3</li><li>TypeScript</li><li>Prometheus</li><li>Grafana</li></ul>
+        </li>
+        <li class="project reveal">
+          <div class="domain">Audio · Open source</div>
+          <div><h3><a href="https://github.com/Mockingbird01001/audio-compression">audio-compression</a></h3>
+            <p>Réduire la taille de fichiers audio .wav tout en gardant un son fidèle. Le code est public : vous pouvez le lire et le tester.</p>
+            <a class="live" href="https://github.com/Mockingbird01001/audio-compression">Voir le code sur GitHub ↗</a></div>
+          <ul class="stack" aria-label="Compétences mobilisées"><li>NumPy</li><li>SciPy</li><li>Traitement du signal</li><li>PySide6</li></ul>
         </li>
       </ul>
     </section>
@@ -361,22 +376,10 @@
       </ol>
     </section>
 
-    <section id="open-source">
-      <div class="sec-head">
-        <span class="num">04 — Public</span>
-        <h2>Open source</h2>
-      </div>
-      <div class="grid">
-        <a class="repo reveal" href="https://github.com/Mockingbird01001/audio-compression">
-          <span class="name">audio-compression</span>
-          <span class="desc">Compression de fichiers audio .wav.</span>
-          <span class="lang">Python</span><span class="arrow">Voir le dépôt →</span></a>
-      </div>
-    </section>
 
     <section id="competences">
       <div class="sec-head">
-        <span class="num">05 — Outils</span>
+        <span class="num">04 — Outils</span>
         <h2>Compétences</h2>
       </div>
       <div class="skills">
@@ -385,10 +388,24 @@
         <div class="reveal"><h4>Développement</h4><ul><li>Python, Java, SQL, TypeScript</li><li>FastAPI, Flask, Streamlit, Express</li><li>Spring Boot, Thymeleaf, HTMX</li><li>React, Vue, Tailwind CSS</li></ul></div>
         <div class="reveal"><h4>Qualité &amp; ops</h4><ul><li>Pytest, JUnit, Selenium, Locust</li><li>Docker, Ansible, Tomcat</li><li>Vault, RBAC, 2FA, chiffrement</li><li>UML, modélisation E-R</li></ul></div>
       </div>
+      <h3 class="libs-title reveal">Toutes les bibliothèques de mes projets</h3>
+      <p class="libs-intro reveal">Relevées dans les dépendances de NoNote, PipeCraft, RAG-LLM, Logwell, ML-WAF, Fall2Now, RGuardian, Trois Royaumes, TreadIA et audio-compression.</p>
+      <div class="libs">
+        <div class="lib reveal"><h5>IA, ML &amp; vision</h5><ul class="stack"><li>PyTorch</li><li>torchvision</li><li>Ultralytics YOLOv8</li><li>ONNX</li><li>ONNX Runtime</li><li>onnxscript</li><li>scikit-learn</li><li>NumPy</li><li>SciPy</li><li>pandas</li><li>Polars</li><li>PyArrow</li><li>ydata-profiling</li><li>OpenCV</li><li>Pillow</li></ul></div>
+        <div class="lib reveal"><h5>LLM &amp; documents</h5><ul class="stack"><li>Anthropic SDK</li><li>Ollama</li><li>MCP</li><li>Qdrant</li><li>pgvector</li><li>pytesseract (OCR)</li><li>pdf2image</li><li>pypdf</li><li>PyMuPDF</li><li>pdf-lib</li><li>pdf.js</li><li>react-pdf</li></ul></div>
+        <div class="lib reveal"><h5>Données &amp; stockage</h5><ul class="stack"><li>PostgreSQL</li><li>Redis</li><li>ioredis</li><li>MinIO</li><li>AWS S3 SDK</li><li>MongoDB · pymongo</li><li>MySQL · PyMySQL</li><li>Snowflake</li><li>PySpark</li><li>Kafka · aiokafka</li><li>SQLAlchemy</li><li>Alembic</li><li>Drizzle ORM</li><li>asyncpg</li><li>psycopg2</li><li>aiosqlite</li><li>BullMQ</li><li>croniter</li></ul></div>
+        <div class="lib reveal"><h5>Back-end Python</h5><ul class="stack"><li>FastAPI</li><li>Uvicorn</li><li>Gunicorn</li><li>Flask</li><li>Werkzeug</li><li>Pydantic</li><li>pydantic-settings</li><li>Typer</li><li>Click</li><li>Rich</li><li>httpx</li><li>Requests</li><li>Jinja2</li><li>structlog</li><li>Loguru</li><li>websockets</li><li>PyYAML</li><li>python-dotenv</li><li>tqdm</li></ul></div>
+        <div class="lib reveal"><h5>Back-end Node.js</h5><ul class="stack"><li>Express</li><li>Fastify</li><li>ws</li><li>Multer</li><li>Busboy</li><li>Nodemailer</li><li>Zod</li><li>jose</li><li>jsonwebtoken</li><li>Helmet</li><li>express-rate-limit</li><li>CORS</li><li>cookie-parser</li><li>Stripe</li><li>esbuild</li><li>tsx</li></ul></div>
+        <div class="lib reveal"><h5>Front-end</h5><ul class="stack"><li>TypeScript</li><li>React</li><li>Next.js</li><li>Vue 3</li><li>Vue Router</li><li>Pinia</li><li>TanStack Query</li><li>React Router</li><li>Zustand</li><li>Vite</li><li>Tailwind CSS</li><li>PostCSS</li><li>Three.js</li><li>Recharts</li><li>Lightweight Charts</li><li>dnd-kit</li><li>react-grid-layout</li><li>react-markdown</li><li>Lucide</li><li>DSFR</li><li>Bootstrap</li><li>jsPDF</li></ul></div>
+        <div class="lib reveal"><h5>Applications de bureau</h5><ul class="stack"><li>PySide6 · Qt</li><li>Pygame</li></ul></div>
+        <div class="lib reveal"><h5>Sécurité</h5><ul class="stack"><li>HashiCorp Vault</li><li>argon2</li><li>bcrypt</li><li>cryptography</li><li>otplib · pyotp (2FA)</li><li>JWT</li><li>ClamAV · pyclamd</li><li>google-re2</li><li>hash-wasm</li></ul></div>
+        <div class="lib reveal"><h5>Tests &amp; qualité</h5><ul class="stack"><li>Pytest</li><li>pytest-asyncio</li><li>pytest-cov</li><li>Vitest</li><li>Testing Library</li><li>Vue Test Utils</li><li>Playwright</li><li>Supertest</li><li>jsdom</li><li>ESLint</li><li>Prettier</li><li>Ruff</li><li>Black</li><li>mypy</li><li>pre-commit</li></ul></div>
+        <div class="lib reveal"><h5>Infra &amp; observabilité</h5><ul class="stack"><li>Docker</li><li>Docker Compose</li><li>Traefik</li><li>Nginx</li><li>Prometheus</li><li>Grafana</li><li>Mailpit</li><li>Make</li></ul></div>
+      </div>
     </section>
 
     <section id="contact" class="contact">
-      <p class="eyebrow">06 — Contact</p>
+      <p class="eyebrow">05 — Contact</p>
       <h2 class="reveal" style="margin-top:18px">Un projet, une idée, une question ?</h2>
       <div class="links">
         <a class="big" href="mailto:boufala.yacine.pro@gmail.com">boufala.yacine.pro@gmail.com <span class="ar">→</span></a>
@@ -396,7 +413,6 @@
         <a class="big" href="https://github.com/Mockingbird01001">GitHub <span class="ar">→</span></a>
       </div>
       <button class="copy" type="button" id="copy">Copier l'adresse e-mail</button>
-      <p class="avail"><i aria-hidden="true"></i>Disponible pour de nouvelles opportunités</p>
     </section>
   </main>
 
