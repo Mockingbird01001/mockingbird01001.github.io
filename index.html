@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockingbird01001 — Portfolio</title>
+<meta name="description" content="Portfolio de Mockingbird01001 : IA appliquée, sécurité, données et plateformes web.">
+<meta property="og:title" content="Mockingbird01001 — Portfolio">
+<meta property="og:description" content="IA appliquée, sécurité, données et plateformes web.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231b1a17'/><text x='16' y='22' font-family='Georgia' font-size='18' fill='%23f6f3ec' text-anchor='middle'>M</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f3ec; --ink:#1b1a17; --muted:#6b675e; --rule:#d9d3c5;
+    --accent:#b4441f; --card:#fbf9f4;
+    --serif:"Fraunces",Georgia,serif; --sans:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  ::selection{background:var(--accent);color:var(--paper)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+  .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:var(--ink);color:var(--paper);padding:8px 12px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  /* header */
+  header.top{display:flex;justify-content:space-between;align-items:center;padding:28px 0;border-bottom:1px solid var(--rule)}
+  .handle{font:500 14px var(--mono);letter-spacing:.02em;text-decoration:none}
+  .handle span{color:var(--accent)}
+  nav a{font:500 14px var(--sans);text-decoration:none;margin-left:28px;color:var(--muted)}
+  nav a:hover{color:var(--ink)}
+
+  /* hero */
+  .hero{padding:110px 0 90px;display:grid;grid-template-columns:1fr;gap:40px}
+  .eyebrow{font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--accent)}
+  h1{font:300 clamp(42px,7vw,88px)/1.02 var(--serif);letter-spacing:-.02em;max-width:14ch;margin-top:18px}
+  h1 em{font-style:italic;font-weight:400}
+  .lede{font-size:19px;color:var(--muted);max-width:56ch}
+  .meta{display:flex;flex-wrap:wrap;gap:12px 36px;font:400 14px var(--mono);color:var(--muted)}
+  .meta b{color:var(--ink);font-weight:500}
+
+  /* sections */
+  section{padding:80px 0;border-top:1px solid var(--rule)}
+  .sec-head{display:grid;grid-template-columns:200px 1fr;gap:28px;margin-bottom:48px;align-items:baseline}
+  .sec-head .num{font:500 13px var(--mono);color:var(--muted)}
+  h2{font:400 clamp(30px,4vw,44px)/1.1 var(--serif);letter-spacing:-.01em}
+
+  /* projects */
+  .projects{list-style:none}
+  .project{display:grid;grid-template-columns:200px 1fr 220px;gap:28px;padding:34px 0;border-top:1px solid var(--rule);transition:background .25s}
+  .project:last-child{border-bottom:1px solid var(--rule)}
+  .project .domain{font:500 13px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.08em;padding-top:8px}
+  .project h3{font:400 30px/1.15 var(--serif);margin-bottom:10px}
+  .project p{color:var(--muted);max-width:60ch}
+  .stack{list-style:none;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;padding-top:8px}
+  .stack li{font:400 12px var(--mono);border:1px solid var(--rule);padding:3px 9px;border-radius:99px;background:var(--card)}
+  .project:hover h3{color:var(--accent)}
+  .project h3 a{text-decoration:none}
+  .live{display:inline-block;margin-top:14px;font:500 13px var(--mono);color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
+  .live:hover{color:var(--ink)}
+
+  /* open source */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+  .repo{display:flex;flex-direction:column;gap:10px;padding:24px;border:1px solid var(--rule);background:var(--card);text-decoration:none;border-radius:4px;transition:transform .2s,border-color .2s}
+  .repo:hover{transform:translateY(-3px);border-color:var(--ink)}
+  .repo .name{font:500 15px var(--mono)}
+  .repo .desc{font-size:15px;color:var(--muted);flex:1}
+  .repo .lang{font:400 12px var(--mono);color:var(--muted)}
+  .repo .lang::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#3572a5;margin-right:7px}
+  .repo .arrow{font:400 13px var(--mono);color:var(--accent)}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:36px}
+  .skills h4{font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:14px}
+  .skills ul{list-style:none}
+  .skills li{padding:7px 0;border-bottom:1px dashed var(--rule);font-size:16px}
+
+  /* contact */
+  .contact{padding:110px 0 70px}
+  .contact h2{font-size:clamp(38px,6vw,72px);font-weight:300;max-width:16ch}
+  .contact a.big{display:inline-block;margin-top:36px;font:400 clamp(20px,2.4vw,26px) var(--serif);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:4px}
+  .contact a.big:hover{color:var(--accent);border-color:var(--accent)}
+  footer{border-top:1px solid var(--rule);padding:26px 0 40px;display:flex;justify-content:space-between;font:400 13px var(--mono);color:var(--muted)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+  @media (max-width:820px){
+    .sec-head,.project{grid-template-columns:1fr;gap:10px}
+    .hero{padding:70px 0 60px}
+    nav a{margin-left:18px}
+  }
+  @media (max-width:520px){nav a:not(:last-child){display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#projets">Aller aux projets</a>
+<div class="wrap">
+  <header class="top">
+    <a class="handle" href="#">mockingbird<span>01001</span></a>
+    <nav aria-label="Navigation principale">
+      <a href="#projets">Projets</a>
+      <a href="#open-source">Open source</a>
+      <a href="#competences">Compétences</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <p class="eyebrow reveal">Ingénieur logiciel · IA &amp; sécurité</p>
+        <h1 class="reveal">Je construis des systèmes <em>intelligents</em>, sûrs et utiles.</h1>
+      </div>
+      <p class="lede reveal">IA appliquée (vision, RAG, agents), cybersécurité, ingénierie des données et
+        plateformes web complètes, de l'idée jusqu'au déploiement conteneurisé.</p>
+      <div class="meta reveal">
+        <span><b>2</b> produits en ligne</span>
+        <span><b>Python</b> · <b>TypeScript</b></span>
+        <span><b>Docker</b> · <b>Vault</b> · <b>Postgres</b></span>
+      </div>
+    </div>
+
+    <section id="projets">
+      <div class="sec-head">
+        <span class="num">01 — Sélection</span>
+        <h2>Projets</h2>
+      </div>
+      <ul class="projects">
+        <li class="project reveal">
+          <div class="domain">Collaboration · IA</div>
+          <div><h3><a href="https://nonote.fr">NoNote</a></h3>
+            <p>Plateforme collaborative tout-en-un : canvas infini, drive chiffré, messagerie, mail IMAP/OAuth, appels vidéo hybrides (P2P mesh et SFU LiveKit) et assistant IA intégré.</p>
+            <a class="live" href="https://nonote.fr">nonote.fr ↗</a></div>
+          <ul class="stack"><li>React</li><li>Express</li><li>LiveKit</li><li>WebRTC</li><li>Docker</li></ul>
+        </li>
+        <li class="project reveal">
+          <div class="domain">IA · RAG</div>
+          <div><h3>RAG-LLM</h3>
+            <p>Plateforme de questions/réponses sur documents PDF dont chaque affirmation est rattachée à une citation (document + page) vérifiée côté serveur. Espaces cloisonnés par utilisateur, mode 100 % local, secrets dans Vault, 2FA TOTP.</p></div>
+          <ul class="stack"><li>TypeScript</li><li>Qdrant</li><li>Ollama</li><li>Postgres</li><li>Vault</li><li>MinIO</li></ul>
+        </li>
+        <li class="project reveal">
+          <div class="domain">Observabilité · IA</div>
+          <div><h3>Logwell</h3>
+            <p>Supervision proactive des journaux applicatifs. Détection automatique des applications, corrélation d'incidents, analyse des événements par LLM (anomalie, faille, solution), parcours utilisateurs, alertes mail, chat RAG et chiffrement des logs au repos (AES-256-GCM).</p></div>
+          <ul class="stack"><li>Python</li><li>Claude</li><li>Vectorisation</li><li>RBAC</li><li>Docker</li></ul>
+        </li>
+        <li class="project reveal">
+          <div class="domain">Sécurité · ML</div>
+          <div><h3>ML-WAF</h3>
+            <p>Pare-feu applicatif hybride placé en reverse-proxy : des règles anti-évasion et un modèle de machine learning exporté en ONNX inspectent l'URL, les en-têtes et le corps des requêtes.</p></div>
+          <ul class="stack"><li>Python</li><li>ONNX</li><li>Reverse-proxy</li><li>Sécurité web</li></ul>
+        </li>
+        <li class="project reveal">
+          <div class="domain">Data · ETL</div>
+          <div><h3><a href="https://pipecraft.cloud">PipeCraft</a></h3>
+            <p>Préparation de données du lake au warehouse et préparation au ML/DL : profilage, génération de configuration, transformations, quarantaine, rapports d'exécution traçables et approbation des flux. Application web multi-tenant, CLI et serveur MCP.</p>
+            <a class="live" href="https://pipecraft.cloud">pipecraft.cloud ↗</a></div>
+          <ul class="stack"><li>React</li><li>Express</li><li>Flask</li><li>Redis</li><li>MinIO</li><li>MCP</li></ul>
+        </li>
+        <li class="project reveal">
+          <div class="domain">Vision · Santé</div>
+          <div><h3>Fall2Now</h3>
+            <p>Détection de chutes en temps réel pour les personnes âgées, par estimation de pose humaine sur flux vidéo.</p></div>
+          <ul class="stack"><li>Python</li><li>YOLOv8-Pose</li><li>OpenCV</li></ul>
+        </li>
+        <li class="project reveal">
+          <div class="domain">Vision · Mobilité</div>
+          <div><h3>RGuardian</h3>
+            <p>Aide à la conduite à partir de la seule caméra : vitesse, distances, alignement sur la voie, panneaux et météo calculés en temps réel, avec une interface conducteur plein écran et un guidage GPS.</p></div>
+          <ul class="stack"><li>Python</li><li>PySide6</li><li>OpenCV</li><li>ONNX</li></ul>
+        </li>
+        <li class="project reveal">
+          <div class="domain">Simulation · Agents</div>
+          <div><h3>Trois Royaumes</h3>
+            <p>Une société simulée en 3D : trois pays peuplés d'habitants autonomes, chacun doté d'un réseau neuronal personnel et d'un LLM, avec économie, justice, foi, relations, guerre et transmission du « cerveau » aux enfants.</p></div>
+          <ul class="stack"><li>Python</li><li>Réseaux neuronaux</li><li>LLM</li><li>3D</li></ul>
+        </li>
+        <li class="project reveal">
+          <div class="domain">Finance · Bot</div>
+          <div><h3>TreadIA</h3>
+            <p>Robot de trading de cryptomonnaies sur Kraken en mode simulé (paper trading), conçu comme une plateforme de stratégies.</p></div>
+          <ul class="stack"><li>Python</li><li>API Kraken</li><li>Backtesting</li></ul>
+        </li>
+      </ul>
+    </section>
+
+    <section id="open-source">
+      <div class="sec-head">
+        <span class="num">02 — Public</span>
+        <h2>Open source</h2>
+      </div>
+      <div class="grid">
+        <a class="repo reveal" href="https://github.com/Mockingbird01001/audio-compression">
+          <span class="name">audio-compression</span>
+          <span class="desc">Compression de fichiers audio .wav.</span>
+          <span class="lang">Python</span><span class="arrow">Voir le dépôt →</span></a>
+      </div>
+    </section>
+
+    <section id="competences">
+      <div class="sec-head">
+        <span class="num">03 — Outils</span>
+        <h2>Compétences</h2>
+      </div>
+      <div class="skills">
+        <div class="reveal"><h4>IA &amp; ML</h4><ul><li>RAG, embeddings, Qdrant</li><li>LLM (Claude, Ollama), agents, MCP</li><li>Vision : YOLO, OpenCV, ONNX</li><li>Réseaux neuronaux, simulation</li></ul></div>
+        <div class="reveal"><h4>Sécurité</h4><ul><li>WAF, détection d'anomalies</li><li>Gestion des secrets (Vault)</li><li>Authentification, 2FA, RBAC</li><li>Chiffrement au repos</li></ul></div>
+        <div class="reveal"><h4>Back &amp; data</h4><ul><li>Python : FastAPI, Flask</li><li>Node : Express, TypeScript</li><li>PostgreSQL, Redis, Kafka</li><li>ETL, MinIO / S3</li></ul></div>
+        <div class="reveal"><h4>Front &amp; ops</h4><ul><li>React, Vue</li><li>Docker Compose, Make</li><li>CI, déploiement VPS</li><li>Grafana, supervision</li></ul></div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <p class="eyebrow">04 — Contact</p>
+      <h2 class="reveal" style="margin-top:18px">Un projet, une idée, une question ?</h2>
+      <a class="big" href="https://github.com/Mockingbird01001">github.com/Mockingbird01001 →</a>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="y">2026</span> Mockingbird01001</span>
+    <a href="#">Haut de page ↑</a>
+  </footer>
+</div>
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
