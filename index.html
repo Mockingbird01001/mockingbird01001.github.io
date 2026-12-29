@@ -85,6 +85,7 @@
   .meta{display:flex;flex-wrap:wrap;gap:12px 36px;font:400 14px var(--mono);color:var(--muted)}
   .meta b{color:var(--ink);font-weight:500}
   .meta i,.meta em{font-style:normal}
+  .name .age{font-size:.72em;color:var(--muted);white-space:nowrap}
   .cv{grid-column:1;justify-self:start;display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);font:500 15px var(--sans);text-decoration:none;padding:12px 22px;border-radius:99px}
   .cv:hover{background:var(--accent)}
   .cv svg{width:16px;height:16px}
@@ -236,6 +237,9 @@
     .contact .links{margin-top:28px}
     .copy{width:100%;padding:12px}
     .cv{justify-self:stretch;justify-content:center}
+    /* zones tactiles agrandies */
+    .live,.org a,footer a{position:relative}
+    .live::after,.org a::after,footer a::after{content:"";position:absolute;inset:-14px -10px}
     footer{font-size:12px;padding-bottom:96px}
     /* bouton contact flottant */
     .fab{display:inline-flex;align-items:center;gap:8px;position:fixed;right:16px;bottom:16px;z-index:40;background:var(--accent);color:#fff;text-decoration:none;font:500 15px var(--sans);padding:12px 20px;border-radius:99px;box-shadow:0 6px 20px rgba(0,0,0,.18);transform:translateY(120px);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
@@ -244,6 +248,16 @@
   @media (max-width:420px){
     .skills{grid-template-columns:1fr}
     h1{font-size:40px}
+    nav{gap:4px;justify-content:space-between}
+    nav a{padding:8px 9px;font-size:13px}
+  }
+  @media (max-width:350px){
+    nav a{padding:8px 6px;font-size:12px}
+    .name{gap:6px;font-size:19px}
+    .name .role{font-size:11px;padding:3px 7px}
+    .avail{font-size:11px;padding:5px 10px 5px 8px;gap:7px}
+    .avail i{flex:none}
+    .eyebrow{font-size:11px;letter-spacing:.02em}
   }
 </style>
 </head>
@@ -269,7 +283,7 @@
     <div class="hero">
       <div>
         <p class="avail reveal"><i aria-hidden="true"></i>Disponible pour de nouvelles opportunités</p>
-        <p class="name reveal"><span class="role">Tech Lead</span> Yacine Boufala</p>
+        <p class="name reveal"><span class="role">Tech Lead</span> Yacine Boufala <span class="age">(27 ans)</span></p>
         <p class="eyebrow reveal">Expert Java / Spring Boot · IA, LLM &amp; RAG</p>
         <h1 class="reveal">Je conçois des systèmes <em>intelligents</em>, sûrs et utiles.</h1>
       </div>
